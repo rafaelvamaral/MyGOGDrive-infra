@@ -1,0 +1,25 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: mygogdrive-local
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      # Ingress NGINX (http://localhost:8000) - porta alta compatível com Podman rootless
+      - containerPort: 30080
+        hostPort: 8000
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+      # LocalStack S3 para Presigned URLs do navegador (http://localhost:4566)
+      - containerPort: 31566
+        hostPort: 4566
+        listenAddress: "127.0.0.1"
+        protocol: TCP
+  - role: worker
+  # Descomente abaixo para testar distribuição multi-nó (HA / topologySpreadConstraints)
+  # - role: worker

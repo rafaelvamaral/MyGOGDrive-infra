@@ -1,0 +1,49 @@
+# Helm values para Datadog Agent no cluster kind local (chart: datadog/datadog)
+datadog:
+  apiKeyExistingSecret: datadog-secret
+  site: datadoghq.com
+  clusterName: mygogdrive-local
+  tags:
+    - "env:local"
+    - "platform:mygogdrive"
+  kubelet:
+    tlsVerify: false
+  logs:
+    enabled: true
+    containerCollectAll: true
+    containerCollectUsingFiles: true
+  apm:
+    portEnabled: false
+    socketEnabled: false
+  processAgent:
+    enabled: false
+    processCollection: false
+  networkMonitoring:
+    enabled: false
+  securityAgent:
+    runtime:
+      enabled: false
+    compliance:
+      enabled: false
+
+agents:
+  containers:
+    agent:
+      resources:
+        requests:
+          cpu: 100m
+          memory: 192Mi
+        limits:
+          cpu: 400m
+          memory: 384Mi
+
+clusterAgent:
+  enabled: true
+  replicas: 1
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi

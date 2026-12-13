@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mygogdrive-ingress
+  namespace: mygogdrive
+  labels:
+    app.kubernetes.io/name: mygogdrive-ingress
+    app.kubernetes.io/part-of: mygogdrive-platform
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /mygdrive-bff
+            pathType: Prefix
+            backend:
+              service:
+                name: mygogdrive-bff
+                port:
+                  number: 8081
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mygogdrive-front
+                port:
+                  number: 8080

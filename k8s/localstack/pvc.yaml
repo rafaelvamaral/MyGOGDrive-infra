@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: localstack-data
+  namespace: mygogdrive
+  labels:
+    app.kubernetes.io/name: localstack
+    app.kubernetes.io/part-of: mygogdrive-platform
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
