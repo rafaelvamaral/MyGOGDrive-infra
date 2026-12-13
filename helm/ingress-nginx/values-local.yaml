@@ -1,0 +1,23 @@
+controller:
+  hostPort:
+    enabled: false
+  service:
+    type: NodePort
+    nodePorts:
+      http: 30080
+  nodeSelector:
+    ingress-ready: "true"
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Equal
+      effect: NoSchedule
+  publishService:
+    enabled: false
+  watchIngressWithoutClass: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 300m
+      memory: 256Mi

@@ -1,0 +1,50 @@
+# Helm values de referência para Datadog Agent em AWS EKS EC2 (chart: datadog/datadog)
+datadog:
+  apiKeyExistingSecret: datadog-secret
+  site: datadoghq.com
+  clusterName: mygogdrive-eks-prod
+  tags:
+    - "env:prod"
+    - "platform:mygogdrive"
+  kubelet:
+    tlsVerify: true
+  logs:
+    enabled: true
+    containerCollectAll: true
+    containerCollectUsingFiles: true
+  # Habilitar quando iniciar instrumentação APM (dd-trace-go):
+  apm:
+    portEnabled: false
+    socketEnabled: true
+  processAgent:
+    enabled: true
+    processCollection: false
+
+providers:
+  eks:
+    ec2:
+      useHostnameFromFile: true
+
+agents:
+  containers:
+    agent:
+      resources:
+        requests:
+          cpu: 200m
+          memory: 256Mi
+        limits:
+          cpu: 600m
+          memory: 512Mi
+
+clusterAgent:
+  enabled: true
+  replicas: 2
+  metricsProvider:
+    enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 400m
+      memory: 384Mi

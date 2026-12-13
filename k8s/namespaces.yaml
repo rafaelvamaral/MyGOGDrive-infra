@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mygogdrive
+  labels:
+    app.kubernetes.io/part-of: mygogdrive-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: datadog
+  labels:
+    app.kubernetes.io/part-of: mygogdrive-platform
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ingress-nginx
+  labels:
+    app.kubernetes.io/part-of: mygogdrive-platform

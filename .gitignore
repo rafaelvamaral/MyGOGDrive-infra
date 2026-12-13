@@ -1,0 +1,25 @@
+# Secrets & environment files (NUNCA versionar segredos reais)
+.env
+.env.*
+!.env.example
+*.secret
+*.secret.*
+*secrets*.yaml
+*secrets*.yml
+!k8s/external-secrets/*.yaml
+*.pem
+*.key
+kubeconfig*
+
+# Temporary archives & logs
+*.tar
+*.tar.gz
+*.log
+.cache/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
